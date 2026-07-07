@@ -1,0 +1,53 @@
+export const demoApplications = [
+  {
+    id: 1,
+    company_name: 'Google',
+    position: 'Frontend Engineer',
+    status: 'En proceso',
+    applied_at: '2026-07-05',
+    updated_at: '2026-07-07 09:10:00',
+    finished_at: null,
+    portal: 'LinkedIn',
+    location: 'Madrid',
+    work_mode: 'Hibrido',
+  },
+  {
+    id: 2,
+    company_name: 'Amazon',
+    position: 'PHP Developer',
+    status: 'Rechazada',
+    applied_at: '2026-07-01',
+    updated_at: '2026-07-06 18:20:00',
+    finished_at: '2026-07-06',
+    portal: 'Indeed',
+    location: 'Barcelona',
+    work_mode: 'Remoto',
+  },
+  {
+    id: 3,
+    company_name: 'Indra',
+    position: 'Backend Developer',
+    status: 'Sin respuesta',
+    applied_at: '2026-06-20',
+    updated_at: '2026-06-20 12:00:00',
+    finished_at: null,
+    portal: 'InfoJobs',
+    location: 'Valencia',
+    work_mode: 'Presencial',
+  },
+  {
+    id: 4,
+    company_name: 'Mercadona Tech',
+    position: 'React Developer',
+    status: 'Entrevista',
+    applied_at: '2026-07-03',
+    updated_at: '2026-07-07 13:40:00',
+    finished_at: null,
+    portal: 'Empresa',
+    location: 'Valencia',
+    work_mode: 'Hibrido',
+  },
+];
+
+export const statuses = ['Presentada', 'En proceso', 'Entrevista', 'Sin respuesta', 'Rechazada', 'Contratado'];
+
