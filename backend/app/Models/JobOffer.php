@@ -133,6 +133,34 @@ final class JobOffer extends BaseModel
         return $stmt->rowCount() > 0;
     }
 
+    public function updateLinkCheck(int $id, int $userId, ?int $linkActive): void
+    {
+        $stmt = $this->db->prepare(
+            'UPDATE job_offers SET link_active = ?, link_checked_at = datetime("now") WHERE id = ? AND user_id = ?'
+        );
+        $stmt->execute([$linkActive, $id, $userId]);
+    }
+
+    public function allWithLinks(int $userId): array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT j.id, j.user_id, j.offer_url, j.link_checked_at, j.link_active, c.name AS company_name
+             FROM job_offers j JOIN companies c ON c.id = j.company_id
+             WHERE j.user_id = ? AND j.offer_url IS NOT NULL AND j.offer_url != \'\''
+        );
+        $stmt->execute([$userId]);
+        return $stmt->fetchAll();
+    }
+
+    public function allWithLinksGlobal(): array
+    {
+        $stmt = $this->db->query(
+            'SELECT j.id, j.user_id, j.offer_url, j.link_checked_at, j.link_active
+             FROM job_offers j WHERE j.offer_url IS NOT NULL AND j.offer_url != \'\''
+        );
+        return $stmt->fetchAll();
+    }
+
     private function addHistory(int $applicationId, ?string $oldStatus, string $newStatus, string $note): void
     {
         $stmt = $this->db->prepare('INSERT INTO application_history (application_id, old_status, new_status, note, created_at) VALUES (?, ?, ?, ?, datetime("now"))');

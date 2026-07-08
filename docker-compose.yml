@@ -1,0 +1,14 @@
+services:
+  job-tracker:
+    build: .
+    container_name: job-tracker
+    restart: unless-stopped
+    ports:
+      - "21000:21000"
+    volumes:
+      - sqlite_data:/app/backend/database
+      - ./backend/.env:/app/backend/.env
+      - /home/gregory/job-tracker-uploads:/app/uploads
+
+volumes:
+  sqlite_data:

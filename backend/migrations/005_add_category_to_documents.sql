@@ -1,0 +1,1 @@
+ALTER TABLE documents ADD COLUMN category TEXT NOT NULL DEFAULT 'Otros';
