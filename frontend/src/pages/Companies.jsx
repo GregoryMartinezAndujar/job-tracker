@@ -157,7 +157,7 @@ export default function Companies() {
                   ) : null}
                   <div>{item.applications_count} candidatura(s)</div>
                 </div>
-                <button onClick={() => openEdit(item)} className="mt-2 grid size-7 place-items-center rounded-md text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800"><Pencil size={14} /></button>
+                <button onClick={() => openEdit(item)} className="mt-2 grid size-9 place-items-center rounded-md text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800"><Pencil size={17} /></button>
               </div>
             ))}
           </div>

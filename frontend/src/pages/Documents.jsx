@@ -15,6 +15,7 @@ const CATEGORY_COLORS = {
 export default function Documents() {
   const { addToast } = useToast();
   const [items, setItems] = useState([]);
+  const [apps, setApps] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState(null);
   const [uploadType, setUploadType] = useState('personal');
@@ -29,8 +30,9 @@ export default function Documents() {
     setLoading(true);
     const params = filterCategory ? { category: filterCategory } : {};
     Promise.all([api.allDocuments(params), api.applications()])
-      .then(([docs]) => {
+      .then(([docs, appsData]) => {
         setItems(docs.data ?? []);
+        setApps(appsData.data ?? []);
       })
       .catch((err) => addToast(err.message))
       .finally(() => setLoading(false));
@@ -158,7 +160,7 @@ export default function Documents() {
               <label className="mb-1 block text-xs font-medium text-stone-600 dark:text-stone-400">Candidatura</label>
               <select className="input h-9 min-h-0 px-2 py-1 text-sm" value={applicationId} onChange={(e) => setApplicationId(e.target.value)} disabled={uploading}>
                 <option value="">Seleccionar...</option>
-                {items.filter(i => i.company_name).map((a) => (
+                {apps.filter(a => a.company_name).map((a) => (
                   <option key={a.id} value={a.id}>{a.company_name} - {a.position}</option>
                 ))}
               </select>
@@ -203,8 +205,17 @@ export default function Documents() {
       ) : items.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-md border border-stone-200 bg-white py-12 text-center dark:border-stone-800 dark:bg-stone-900">
           <FileText className="text-stone-300 dark:text-stone-600" size={40} />
-          <p className="text-sm text-stone-500">No hay archivos</p>
-          <p className="text-xs text-stone-400">Selecciona archivos arriba y súbelos</p>
+          {filterCategory ? (
+            <>
+              <p className="text-sm text-stone-500">No hay archivos en <strong>{filterCategory}</strong></p>
+              <button onClick={() => setFilterCategory('')} className="text-xs text-mint hover:underline">Ver todas las categorías</button>
+            </>
+          ) : (
+            <>
+              <p className="text-sm text-stone-500">No hay archivos</p>
+              <p className="text-xs text-stone-400">Selecciona archivos arriba y súbelos</p>
+            </>
+          )}
         </div>
       ) : (
         <div className="space-y-4">
@@ -260,9 +271,9 @@ export default function Documents() {
                       <FileText size={16} className="shrink-0 text-stone-400" />
                       <span className="font-medium truncate">{item.filename}</span>
                     </div>
-                    <div className="flex gap-1 shrink-0">
-                      <a href={`/api/documents/${item.id}/download`} target="_blank" rel="noreferrer" className="grid size-7 place-items-center rounded-md text-stone-400 hover:bg-stone-100"><Download size={14} /></a>
-                      <button onClick={() => setDeleting(item)} className="grid size-7 place-items-center rounded-md text-stone-400 hover:bg-rose-50 hover:text-rose-700"><Trash2 size={14} /></button>
+                    <div className="flex gap-2 shrink-0">
+                      <a href={`/api/documents/${item.id}/download`} target="_blank" rel="noreferrer" className="grid size-9 place-items-center rounded-md text-stone-400 hover:bg-stone-100"><Download size={17} /></a>
+                      <button onClick={() => setDeleting(item)} className="grid size-9 place-items-center rounded-md text-stone-400 hover:bg-rose-50 hover:text-rose-700"><Trash2 size={17} /></button>
                     </div>
                   </div>
                   <div className="mt-1 flex items-center gap-2 text-xs text-stone-500">

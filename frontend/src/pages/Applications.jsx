@@ -203,16 +203,16 @@ export default function Applications() {
                       {item.portal ? <span>{item.portal}</span> : null}
                       {item.location ? <span>{item.location}</span> : null}
                     </div>
-                    <div className="mt-2 flex gap-1">
+                    <div className="mt-3 flex gap-2">
                       {item.offer_url ? (
                         <div className="flex items-center gap-0.5">
-                          <a href={item.offer_url} target="_blank" rel="noreferrer" className="grid size-7 place-items-center rounded-md text-sky-600 hover:bg-sky-50 dark:hover:bg-sky-900/20" title="Abrir oferta"><ExternalLink size={14} /></a>
+                          <a href={item.offer_url} target="_blank" rel="noreferrer" className="grid size-9 place-items-center rounded-md text-sky-600 hover:bg-sky-50 dark:hover:bg-sky-900/20" title="Abrir oferta"><ExternalLink size={17} /></a>
                           <LinkStatus linkActive={item.link_active} />
                         </div>
                       ) : null}
-                      <button className="grid size-7 place-items-center rounded-md text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800" title="Ver detalle" onClick={() => setDetail(item)}><Eye size={14} /></button>
-                      <button className="grid size-7 place-items-center rounded-md text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800" title="Editar" onClick={() => setEditing(item)}><Pencil size={14} /></button>
-                      <button className="grid size-7 place-items-center rounded-md text-stone-400 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-900/20" title="Eliminar" onClick={() => setDeleting(item)}><Trash2 size={14} /></button>
+                      <button className="grid size-9 place-items-center rounded-md text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800" title="Ver detalle" onClick={() => setDetail(item)}><Eye size={17} /></button>
+                      <button className="grid size-9 place-items-center rounded-md text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800" title="Editar" onClick={() => setEditing(item)}><Pencil size={17} /></button>
+                      <button className="grid size-9 place-items-center rounded-md text-stone-400 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-900/20" title="Eliminar" onClick={() => setDeleting(item)}><Trash2 size={17} /></button>
                     </div>
                   </div>
                 ))}

@@ -160,9 +160,9 @@ export default function Portals() {
                     <a href={item.url} target="_blank" rel="noreferrer" className="mt-0.5 inline-flex items-center gap-1 text-xs text-mint">{item.url.replace(/^https?:\/\//, '')} <ExternalLink size={12} /></a>
                     {item.notes ? <p className="mt-1 text-xs text-stone-500">{item.notes}</p> : null}
                   </div>
-                  <div className="flex gap-1 shrink-0">
-                    <button onClick={() => openEdit(item)} className="grid size-7 place-items-center rounded-md text-stone-400 hover:bg-stone-100"><Pencil size={14} /></button>
-                    <button onClick={() => setDeleting(item)} className="grid size-7 place-items-center rounded-md text-stone-400 hover:bg-rose-50 hover:text-rose-700"><Trash2 size={14} /></button>
+                  <div className="flex gap-2 shrink-0">
+                    <button onClick={() => openEdit(item)} className="grid size-9 place-items-center rounded-md text-stone-400 hover:bg-stone-100"><Pencil size={17} /></button>
+                    <button onClick={() => setDeleting(item)} className="grid size-9 place-items-center rounded-md text-stone-400 hover:bg-rose-50 hover:text-rose-700"><Trash2 size={17} /></button>
                   </div>
                 </div>
               </div>
